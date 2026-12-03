@@ -1,0 +1,107 @@
+{
+  "title": "AC Infinity Room Fan",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect AC Infinity",
+        "description": "Sign in with the AC Infinity app account that owns your Wi-Fi room fan.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect AC Infinity",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the AC Infinity cloud.",
+      "invalid_auth": "AC Infinity rejected the email or password.",
+      "no_devices": "The account has no compatible Wi-Fi room fans."
+    },
+    "abort": {
+      "already_configured": "This AC Infinity account is already configured.",
+      "reauth_successful": "Reconnected to AC Infinity."
+    }
+  },
+  "entity": {
+    "fan": {
+      "fan": {
+        "name": null,
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "manual": "Manual",
+              "temperature_target": "Temperature target",
+              "timer": "Timer",
+              "ai_differential": "AI differential"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "temperature_target": {
+        "name": "Temperature target"
+      },
+      "ai_differential": {
+        "name": "AI temperature differential"
+      },
+      "timer_duration": {
+        "name": "Timer duration"
+      },
+      "display_brightness": {
+        "name": "Display brightness"
+      }
+    },
+    "switch": {
+      "backlight": {
+        "name": "Display backlight"
+      },
+      "keypress_sound": {
+        "name": "Keypress sound"
+      }
+    },
+    "sensor": {
+      "room_1_temperature": {
+        "name": "Room 1 temperature"
+      },
+      "room_2_temperature": {
+        "name": "Room 2 temperature"
+      },
+      "running_speed": {
+        "name": "Running speed"
+      },
+      "airflow_direction": {
+        "name": "Airflow direction",
+        "state": {
+          "forward": "Forward",
+          "reverse": "Reverse"
+        }
+      },
+      "remaining_time": {
+        "name": "Timer remaining"
+      },
+      "last_report": {
+        "name": "Last report"
+      }
+    },
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Cloud connection"
+      }
+    },
+    "select": {
+      "display_unit": {
+        "name": "Display temperature unit",
+        "state": {
+          "fahrenheit": "Fahrenheit",
+          "celsius": "Celsius"
+        }
+      }
+    }
+  }
+}

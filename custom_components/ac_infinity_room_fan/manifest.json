@@ -1,0 +1,11 @@
+{
+  "domain": "ac_infinity_room_fan",
+  "name": "AC Infinity Room Fan",
+  "codeowners": ["@ukiews"],
+  "config_flow": true,
+  "documentation": "https://github.com/ukiews/homeassistant-acinfinity-room-fan",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/ukiews/homeassistant-acinfinity-room-fan/issues",
+  "version": "1.0.0"
+}
