@@ -1,6 +1,6 @@
 # AC Infinity Room Fan
 
-<img src="icon.png" alt="Room fan icon" width="96" align="right">
+<img src="custom_components/ac_infinity_room_fan/brand/icon.png" alt="Room fan icon" width="96" align="right">
 
 A custom Home Assistant integration for the AC Infinity **AC-TWT6** through-wall fan. Connects to the AC Infinity app account over HTTPS and creates one Home Assistant device for each compatible fan.
 
