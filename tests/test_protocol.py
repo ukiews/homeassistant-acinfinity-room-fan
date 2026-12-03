@@ -111,3 +111,22 @@ def test_settings_read_retries_pending_state_without_writing(monkeypatch):
         assert all(call.args[0] == SETTINGS for call in cloud._call.await_args_list)
 
     asyncio.run(run())
+
+
+def test_translation_leaves_are_strings():
+    """Home Assistant runs Python format-string validation on each translated leaf."""
+    import json
+    import string
+    from pathlib import Path
+
+    def leaves(value):
+        for child in value.values():
+            if isinstance(child, dict):
+                yield from leaves(child)
+            else:
+                yield child
+
+    root = Path(__file__).resolve().parents[1] / "custom_components/ac_infinity_room_fan"
+    for path in (root / "strings.json", *sorted((root / "translations").glob("*.json"))):
+        for translation in leaves(json.loads(path.read_text())):
+            list(string.Formatter().parse(translation))

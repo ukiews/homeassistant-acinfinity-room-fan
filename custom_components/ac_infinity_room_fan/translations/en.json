@@ -30,7 +30,6 @@
   "entity": {
     "fan": {
       "fan": {
-        "name": null,
         "state_attributes": {
           "preset_mode": {
             "state": {
