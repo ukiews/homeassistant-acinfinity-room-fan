@@ -9,11 +9,10 @@ from homeassistant.components.fan import (
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import DIRECTIONS, MODES
+from .const import DIRECTIONS, MODE_IDS, MODES
 from .coordinator import FanCoordinator, FanEntry
 from .entity import RoomFanEntity, add_fan_entities
 
-PRESET_IDS = {name: value for value, name in MODES.items()}
 POWER_FEATURES = FanEntityFeature.TURN_ON | FanEntityFeature.TURN_OFF
 
 
@@ -83,7 +82,7 @@ class AcInfinityFan(RoomFanEntity, FanEntity):
         if preset_mode is None and percentage is None:
             await self.coordinator.change(self.fan_id, {"powerState": 1})
             return
-        mode = {"atType": PRESET_IDS[preset_mode]} if preset_mode is not None else {}
+        mode = {"atType": MODE_IDS[preset_mode]} if preset_mode is not None else {}
         speed = {"onSpead": (percentage + 9) // 10} if percentage is not None else {}
         await self.coordinator.change(
             self.fan_id,
@@ -106,7 +105,7 @@ class AcInfinityFan(RoomFanEntity, FanEntity):
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
         await self.coordinator.change(
-            self.fan_id, {"atType": PRESET_IDS[preset_mode]}, needs_power=True
+            self.fan_id, {"atType": MODE_IDS[preset_mode]}, needs_power=True
         )
 
     async def async_set_direction(self, direction: str) -> None:

@@ -33,10 +33,10 @@
         "state_attributes": {
           "preset_mode": {
             "state": {
-              "manual": "Manual",
-              "temperature_target": "Temperature target",
-              "timer": "Timer",
-              "ai_differential": "AI differential"
+              "manual": "Fixed speed",
+              "temperature_target": "Temperature trigger",
+              "ai_differential": "Balance",
+              "timer": "Timer"
             }
           }
         }
@@ -99,6 +99,15 @@
         "state": {
           "fahrenheit": "Fahrenheit",
           "celsius": "Celsius"
+        }
+      },
+      "fan_mode": {
+        "name": "Fan mode",
+        "state": {
+          "manual": "Fixed speed",
+          "temperature_target": "Temperature trigger",
+          "ai_differential": "Balance",
+          "timer": "Timer"
         }
       }
     }

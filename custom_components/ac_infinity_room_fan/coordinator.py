@@ -105,7 +105,7 @@ class FanCoordinator(DataUpdateCoordinator[dict[str, FanState]]):
                     )
                 if manual_direction and current.get("atType") == 4:
                     raise HomeAssistantError(
-                        "Airflow direction is automatic in AI Differential mode"
+                        "Airflow direction is automatic in Balance mode"
                     )
                 if power_on_first:
                     await self._apply(fan_id, state, {"powerState": 1})

@@ -8,16 +8,17 @@ A custom Home Assistant integration for the AC Infinity **AC-TWT6** through-wall
 
 | Entity | Function |
 | --- | --- |
-| Fan | Power, ten maximum speed levels, reversible airflow, and Manual, Temperature target, Timer, and AI differential presets |
-| Temperature target | Set the thermostat target while Temperature target mode is active |
-| AI temperature differential | Set the threshold in degrees Fahrenheit of difference while AI differential mode is active |
+| Fan | Power, ten maximum speed levels, reversible airflow, and operating presets |
+| Fan mode | Fixed speed, Temperature trigger, Balance, and Timer on the device page |
+| Temperature target | Set the thermostat target while Temperature trigger is active |
+| AI temperature differential | Set the threshold in degrees Fahrenheit of difference while Balance is active |
 | Timer duration and remaining time | Set a one-shot timer in minutes and see the reported countdown |
 | Room 1 and Room 2 temperatures | Independent measurements from each side, with the app's room labels in the sensor attributes |
 | Running speed and airflow direction | Actual values reported by the device, including automatic changes in AI mode |
 | Display controls | Brightness, backlight, keypress sound, and °F/°C for the physical display |
 | Diagnostics | Cloud connection and time of the last device report |
 
-The fan's speed slider sets its **maximum** speed. Use the Running speed sensor to see the actual level. AI differential mode manages the direction automatically. Temperature target, AI differential, and timer controls become available in their corresponding modes. The integration checks that settings were accepted by the device and refreshes telemetry once per minute.
+The fan's speed slider sets its **maximum** speed. Use the Running speed sensor to see the actual level. Balance manages the direction automatically. Turn the fan on to change its mode. Temperature target, AI differential, and timer controls become available in their corresponding modes. The integration checks that settings were accepted by the device and refreshes telemetry once per minute.
 
 ## Install
 

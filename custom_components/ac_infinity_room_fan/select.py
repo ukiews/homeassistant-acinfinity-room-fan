@@ -1,10 +1,11 @@
-"""Temperature units shown on the fan's own display."""
+"""Operating mode and physical display units for the room fan."""
 
 from homeassistant.components.select import SelectEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
+from .const import MODE_IDS, MODES
 from .coordinator import FanEntry
 from .entity import RoomFanEntity, add_fan_entities
 
@@ -16,12 +17,38 @@ async def async_setup_entry(
     entry: FanEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Add a unit selector to each fan's panel settings."""
+    """Add a mode control and a display unit setting for each fan."""
     add_fan_entities(
         entry,
         async_add_entities,
-        lambda c, fan_id: [DisplayUnit(c, fan_id, "display_unit")],
+        lambda c, fan_id: [
+            FanMode(c, fan_id, "fan_mode"),
+            DisplayUnit(c, fan_id, "display_unit"),
+        ],
     )
+
+
+class FanMode(RoomFanEntity, SelectEntity):
+    """Select the same operating mode exposed by the fan's native presets."""
+
+    _attr_icon = "mdi:fan-auto"
+
+    @property
+    def options(self) -> list[str]:
+        return list(MODES.values())
+
+    @property
+    def current_option(self) -> str | None:
+        return MODES.get(self.controls.get("atType"))
+
+    @property
+    def available(self) -> bool:
+        return super().available and self.controls.get("powerState") == 1
+
+    async def async_select_option(self, option: str) -> None:
+        await self.coordinator.change(
+            self.fan_id, {"atType": MODE_IDS[option]}, needs_power=True
+        )
 
 
 class DisplayUnit(RoomFanEntity, SelectEntity):
